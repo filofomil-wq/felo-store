@@ -1,124 +1,239 @@
-<!doctype html>
-<html lang="en" dir="ltr">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#120d14">
-<title>Felo Store | Fashion for Every You</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b12">
+<title>FELO STORE | Modern Fashion</title>
 <style>
-:root{--bg:#100c12;--panel:#1b141e;--panel2:#241a28;--pink:#f044a2;--pink2:#ff79c5;--gold:#e9c16b;--cream:#f7eef3;--muted:#b8a9b6;--line:#3a2a3c;--green:#25d366}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,"Tahoma",sans-serif;line-height:1.6}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 18px}
-.topbar{background:#211522;border-bottom:1px solid var(--line);font-size:12px;text-align:center;color:#f3cfe2;padding:8px}
-header{position:sticky;top:0;z-index:20;background:#100c12ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;font-size:22px}
-.brand .crown{color:var(--gold);font-size:24px}.brand span:last-child{background:linear-gradient(90deg,#fff,var(--pink2));-webkit-background-clip:text;color:transparent}
-.navlinks{display:flex;gap:20px;color:#e5d7e1;font-size:14px}.navlinks a:hover{color:var(--pink2)}
-.actions{display:flex;gap:9px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;padding:10px 13px}
-.cartcount{background:var(--pink);color:#180d17;border-radius:99px;padding:1px 7px;font-size:11px;margin-right:4px}
-.hero{padding:38px 0 24px}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:24px;align-items:center}
-.hero-copy{padding:22px 0}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(34px,5vw,62px);line-height:1.12;margin:12px 0 14px}.gradient{background:linear-gradient(90deg,#fff,var(--pink2));-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--muted);max-width:490px;margin:0 0 22px}
-.primary{border:0;border-radius:13px;padding:13px 22px;background:linear-gradient(110deg,#e72d91,#ff73bf);color:white;font-weight:bold;box-shadow:0 8px 28px #ed329333}
-.secondary{border:1px solid #76516c;border-radius:13px;padding:12px 18px;background:transparent;color:white;font-weight:bold}
-.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-image{position:relative;border:1px solid #56314c;border-radius:24px;overflow:hidden;min-height:310px;background:#1b1020}
-.hero-image img{width:100%;height:100%;min-height:310px;object-fit:cover;display:block;opacity:.88}
-.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#130c18a8,transparent 55%);pointer-events:none}
-.hero-tag{position:absolute;bottom:17px;right:18px;z-index:1;background:#130d19d9;border:1px solid #f044a266;border-radius:12px;padding:9px 13px;font-size:13px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 34px}
-.perk{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;text-align:center;font-size:13px;color:#eadce7}
-.perk b{display:block;color:var(--gold);font-size:18px;margin-bottom:2px}
-.section{padding:20px 0 34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}
-.section-head h2{font-size:25px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:4px 0 0}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat{border:1px solid var(--line);background:linear-gradient(145deg,#241927,#17111a);border-radius:16px;padding:18px 14px;text-align:right;color:white;transition:.2s}
-.cat:hover,.cat.active{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 8px 24px #e72d9120}
-.cat .emoji{font-size:25px;display:block;margin-bottom:8px}.cat small{color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
-.search{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:white;outline:none}
-select{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:white;padding:11px 13px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.product{border:1px solid var(--line);background:var(--panel);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#281a2b}
-.product-body{padding:12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.product-code{font-size:10px;color:var(--gold);letter-spacing:1px}.product-name{font-weight:bold}.product-meta{font-size:12px;color:var(--muted)}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
-.price{font-weight:900;color:#ff8ac8;font-size:17px}.add{border:0;border-radius:10px;background:#f044a2;color:white;padding:9px 12px;font-size:12px;font-weight:bold}
-.empty{border:1px dashed #67425d;border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted);grid-column:1/-1}
-.empty b{display:block;color:white;font-size:18px;margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:30px 0 42px;margin-top:20px;background:#0c090e}
-.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footnote{color:var(--muted);font-size:12px;max-width:420px}
-.whatsapp-float{position:fixed;bottom:18px;left:18px;background:var(--green);color:#062b14;padding:12px 16px;border-radius:99px;font-weight:bold;z-index:30;box-shadow:0 8px 24px #0008}
-.overlay{position:fixed;inset:0;background:#0009;z-index:50;display:none}.overlay.open{display:block}
-.drawer{position:absolute;top:0;left:0;height:100%;width:min(440px,100%);background:#160f19;border-right:1px solid var(--line);padding:20px;overflow:auto}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
-.close{border:1px solid var(--line);background:var(--panel);color:white;border-radius:10px;padding:7px 11px}
-.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-item img{width:64px;height:76px;object-fit:cover;border-radius:9px}
-.qty{display:flex;align-items:center;gap:8px;margin-top:6px}.qty button{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:7px;width:25px;height:25px}
-.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;color:white}
-.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:14px 0;font-weight:bold;font-size:18px}
-.checkout{width:100%;border:0;background:var(--green);color:#073216;border-radius:12px;padding:14px;font-weight:900}
-.hint{font-size:11px;color:var(--muted)}
-@media(max-width:800px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.hero-image{order:-1;min-height:220px}.hero-image img{min-height:220px}.category-grid{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.perks{grid-template-columns:1fr 1fr}.perks .perk:last-child{grid-column:1/-1}}
-@media(max-width:390px){.products{gap:9px}.product-body{padding:9px}.add{padding:8px}.brand{font-size:18px}}
-</style></head>
+:root{--bg:#100b12;--panel:#1b141e;--pink:#ed4ca9;--gold:#d8b76b;--muted:#b9aebb;--line:#38283b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1160px,92%);margin:auto}
+.topbar{text-align:center;padding:10px;background:#211522;color:#e9c8dc;font-size:12px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:10;background:#100b12ee;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}
+.brand span{color:#f28ac8}
+.cart-btn,.outline{border:1px solid var(--line);background:var(--panel);color:white;border-radius:14px;padding:12px 16px}
+.count{background:var(--pink);color:#190e18;border-radius:30px;padding:2px 8px;font-weight:800}
+.hero{padding:28px 0 45px}
+.hero-image{position:relative;overflow:hidden;border:1px solid #5a3153;border-radius:25px;background:#1b101d}
+.hero-image img{display:block;width:100%;aspect-ratio:1.12;object-fit:cover}
+.hero-copy{padding:30px 4px 5px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(34px,8vw,66px);line-height:1.08;margin:15px 0}
+.gradient{background:linear-gradient(90deg,#fff,#ed72bb);background-clip:text;color:transparent}
+.hero-copy p{color:var(--muted);line-height:1.8;font-size:16px;max-width:600px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary{background:linear-gradient(110deg,#df3298,#ff78c4);border:0;color:white;padding:15px 22px;border-radius:14px;font-weight:800}
+section{padding:28px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+h2{font-size:27px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{min-height:120px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#211725,#171119);text-align:left;color:white}
+.cat .emoji{font-size:25px;display:block;margin-bottom:14px}
+.cat strong{font-size:15px}
+.cat small{display:block;color:var(--muted);margin-top:6px}
+.cat.active{border-color:var(--pink);background:#29172a}
+.toolbar{display:flex;gap:10px;margin:18px 0}
+.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;color:white;width:100%}
+.sort{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;color:white;max-width:145px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#241a27;display:block}
+.product-body{padding:12px}
+.product-code{font-size:11px;color:var(--gold);letter-spacing:1px}
+.product h3{font-size:15px;margin:7px 0;line-height:1.4}
+.description{font-size:12px;color:var(--muted);line-height:1.5;min-height:34px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:12px}
+.price{font-size:17px;font-weight:900;color:#ff9bd0}
+.add{background:#ed4ca9;color:#210d1c;border:0;border-radius:10px;padding:9px 12px;font-weight:800}
+.empty{text-align:center;border:1px dashed #67425d;border-radius:18px;padding:35px 15px;color:var(--muted);grid-column:1/-1;line-height:1.7}
+.about{color:var(--muted);line-height:1.8}
+footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--muted);line-height:1.8}
+.wa{position:fixed;bottom:18px;left:16px;z-index:12;background:#20ce70;color:#062b18;border:0;border-radius:40px;padding:14px 20px;font-weight:900;box-shadow:0 5px 25px #0008}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:30}
+.overlay.show{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,100%);background:var(--bg);padding:20px;overflow:auto;border-left:1px solid var(--line)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:var(--panel);border:1px solid var(--line);color:white;border-radius:10px;padding:9px 13px}
+.cart-item{display:grid;grid-template-columns:65px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item img{width:65px;height:78px;object-fit:cover;border-radius:9px}
+.cart-item h4{margin:0 0 5px;font-size:14px}
+.cart-item small{color:var(--muted)}
+.qty{display:flex;gap:8px;align-items:center;margin-top:7px}
+.qty button{background:var(--panel);border:1px solid var(--line);color:white;border-radius:7px;padding:4px 9px}
+.field{display:grid;gap:6px;margin:13px 0}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;color:white}
+.field textarea{min-height:75px;resize:vertical}
+.total{display:flex;justify-content:space-between;padding:16px 0;font-size:18px;font-weight:900}
+.checkout{width:100%;background:#20ce70;color:#062b18;border:0;border-radius:12px;padding:15px;font-weight:900}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+@media(min-width:700px){.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.hero-copy{padding:0}.hero-image img{aspect-ratio:1/1}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
 <body>
-<div class="topbar">Shipping across Egypt • Discover your favorite looks at Felo Store</div>
+<div class="topbar">COMPLIMENT YOUR STYLE • SHIPPING ACROSS EGYPT</div>
 <header><div class="wrap nav">
-<a class="brand" href="#"><span class="crown">♛</span><span>FELO STORE</span></a>
-<nav class="navlinks"><a href="#categories">Categories</a><a href="#products">All Products</a><a href="#about">About</a></nav>
-<div class="actions"><button class="iconbtn" id="cartOpen">Cart <span class="cartcount" id="cartCount">0</span></button></div>
+<a class="brand" href="#">♛ FELO <span>STORE</span></a>
+<button class="cart-btn" onclick="openCart()">Shopping Bag <span class="count" id="cartCount">0</span></button>
 </div></header>
+
 <main class="wrap">
 <section class="hero"><div class="hero-grid">
-<div class="hero-copy"><div class="eyebrow">FASHION • STYLE • COMFORT</div>
+<div class="hero-image"><img src="assets/brand-portrait.png" alt="Felo Store Brand"></div>
+<div class="hero-copy">
+<div class="eyebrow">FASHION • STYLE • COMFORT</div>
 <h1>Your style starts with <span class="gradient">FELO STORE</span></h1>
-<p>Choose your favorite pieces, add them all to one cart, and send your order easily via WhatsApp.</p>
-<div class="hero-buttons"><a class="primary" href="#products">Shop Now</a><a class="secondary" href="#categories">Explore Categories</a></div>
+<p>Discover your favorite looks, explore our collections, and find the perfect pieces to express your style.</p>
+<div class="actions">
+<a class="primary" href="#products">SHOP COLLECTION</a>
+<a class="outline" href="#categories">EXPLORE CATEGORIES</a>
 </div>
-<div class="hero-image"><img src="assets/brand-portrait.png" alt="Felo Store brand"><div class="hero-tag">✨ Made to match your style</div></div>
-</div>
-<div class="perks"><div class="perk"><b>♡</b>Fresh New Arrivals</div><div class="perk"><b>✦</b>Style & Comfort</div><div class="perk"><b>✆</b>Easy WhatsApp Ordering</div></div>
+</div></div></section>
+
+<section id="categories">
+<div class="section-head"><div><div class="eyebrow">FIND YOUR STYLE</div><h2>Shop by Category</h2><div class="sub">Explore the collections</div></div></div>
+<div class="categories" id="categoryGrid"></div>
 </section>
-<section class="section" id="categories"><div class="section-head"><div><h2>Shop by Category</h2><p>Choose a category to explore</p></div></div>
-<div class="category-grid" id="categoryGrid"></div></section>
-<section class="section" id="products"><div class="section-head"><div><h2 id="productHeading">All Products</h2><p>Discover all your Felo Store favorites in one place</p></div></div>
-<div class="toolbar"><input class="search" id="search" placeholder="Search by product name or code..."><select id="sort"><option value="new">Newest First</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
-<div class="products" id="productGrid"><div class="empty"><b>Felo Store products are coming soon</b>Our product collection will appear here once the catalog is ready.</div></div></section>
-<section class="section" id="about"><div class="section-head"><div><h2>About Felo Store</h2><p>Your everyday destination for style and comfort.</p></div></div><p class="footnote">For inquiries and orders, contact us on WhatsApp. Prices and availability are confirmed before your order is finalized.</p></section>
+
+<section id="products">
+<div class="section-head"><div><div class="eyebrow">THE LATEST EDIT</div><h2 id="productHeading">All Products</h2><div class="sub">Find your next favorite look</div></div></div>
+<div class="toolbar">
+<input class="search" id="search" placeholder="Search products or codes..." oninput="renderProducts()">
+<select class="sort" id="sort" onchange="renderProducts()"><option value="new">Newest First</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
+</div>
+<div class="products" id="productGrid"><div class="empty">Loading collection...</div></div>
+</section>
+
+<section class="about"><div class="eyebrow">OUR STORY</div><h2>About FELO STORE</h2><p>Fashion made for your everyday style. Discover comfortable, beautiful pieces at prices you'll love.</p><p>Questions? Contact our team on WhatsApp. Product availability and shipping fees are confirmed before your order is finalized.</p></section>
 </main>
-<footer><div class="wrap footer-grid"><div><div class="brand"><span class="crown">♛</span><span>FELO STORE</span></div><p class="footnote">Your style, your comfort. Thank you for choosing Felo Store.</p></div><div class="footnote">Follow us on Instagram<br>@felo.storeee<br>Orders: +20 102 059 0879</div></div></footer>
-<a class="whatsapp-float" href="https://wa.me/201020590879" target="_blank" rel="noopener">WhatsApp</a>
-<div class="overlay" id="overlay"><aside class="drawer"><div class="drawer-head"><h3>Your Shopping Cart</h3><button class="close" id="cartClose">Close ✕</button></div>
-<div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="cartTotal">0 EGP</span></div>
-<div class="field"><label>Full Name</label><input id="buyerName" placeholder="Enter your name"></div>
-<div class="field"><label>Phone Number</label><input id="buyerPhone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
-<div class="field"><label>City & Full Address</label><textarea id="buyerAddress" rows="2" placeholder="City, area, and detailed address"></textarea></div>
-<div class="field"><label>Notes (Optional)</label><textarea id="buyerNote" rows="2" placeholder="Color, size, or any additional details"></textarea></div>
-<button class="checkout" id="sendOrder">Send Order via WhatsApp</button><p class="hint">Shipping is not included in the subtotal and will be confirmed by our customer service team.</p>
-</aside></div>
+
+<footer><div class="wrap"><a class="brand" href="#">♛ FELO <span>STORE</span></a><p>Your style. Your comfort. Your choice.</p><p>For orders and inquiries, contact us on WhatsApp.</p><p>© FELO STORE</p></div></footer>
+
+<button class="wa" onclick="window.open('https://wa.me/201020590879','_blank')">WhatsApp</button>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+<div class="drawer">
+<div class="drawer-head"><h2>Your Shopping Bag</h2><button class="close" onclick="closeCart()">Close ✕</button></div>
+<div id="cartItems"></div>
+<div class="total"><span>Subtotal</span><span id="cartTotal">EGP 0</span></div>
+<p class="note">Shipping fees are not included. Our team will confirm shipping with you.</p>
+<h3>Delivery Details</h3>
+<div class="field"><label>Full Name *</label><input id="customerName" placeholder="Your full name"></div>
+<div class="field"><label>Phone Number *</label><input id="customerPhone" type="tel" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label>Full Address *</label><textarea id="customerAddress" placeholder="Governorate, city, street, building..."></textarea></div>
+<div class="field"><label>Order Notes (Optional)</label><textarea id="customerNotes" placeholder="Size, color, or any special requests"></textarea></div>
+<button class="checkout" onclick="sendOrder()">PLACE ORDER VIA WHATSAPP</button>
+</div></div>
+
 <script>
-const WA="201020590879";
 const categories=[
- ["All","all","✦"],["Skirts","skirts","👗"],["Tracksuits","tracksuits","🧥"],["Pants","pants","👖"],
- ["Skirt Sets","skirt-sets","🌸"],["Pants Sets","pants-sets","✨"],["Dresses","dresses","👗"],["Abayas","abayas","🪡"],["Tops & Blouses","tops","🎀"],["Jackets","jackets","🧥"]
+["skirts","Skirts","👗"],["tracksuits","Tracksuits","🧥"],["pants","Pants","👖"],
+["skirt-sets","Skirt Sets","🌸"],["pants-sets","Pants Sets","✨"],
+["dresses","Dresses","👗"],["abayas","Abayas","🪡"],
+["tops","Tops & Blouses","🎀"],["jackets","Jackets","🧥"]
 ];
-let products=[]; let cart=JSON.parse(localStorage.getItem("feloCart")||"[]"); let active="all";
-const money=n=>Number(n||0).toLocaleString("en-US")+" EGP";
-function renderCategories(){document.getElementById("categoryGrid").innerHTML=categories.slice(1).map(c=>`<button class="cat ${active===c[1]?"active":""}" data-cat="${c[1]}"><span class="emoji">${c[2]}</span><b>${c[0]}</b><br><small>Explore Collection</small></button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCategories();renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})})}
-function renderProducts(){let q=document.getElementById("search").value.trim().toLowerCase();let list=products.filter(p=>(active==="all"||p.category===active)&&(!q||(p.name+" "+p.code).toLowerCase().includes(q))&&p.status!=="hidden");let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("productHeading").textContent=active==="all"?"All Products":(categories.find(c=>c[1]===active)?.[0]||"Products");let grid=document.getElementById("productGrid");if(!list.length){grid.innerHTML='<div class="empty"><b>No products in this category yet</b>New Felo Store pieces will be added here soon.</div>';return}grid.innerHTML=list.map(p=>`<article class="product"><img src="${p.image||"assets/tracksuit-showcase.png"}" alt="${p.name}"><div class="product-body"><span class="product-code">${p.code||""}</span><div class="product-name">${p.name}</div><div class="product-meta">${p.description||""}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" data-add="${p.id}">Add to Cart +</button></div></div></article>`).join("");document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(b.dataset.add))}
-function saveCart(){localStorage.setItem("feloCart",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);renderCart()}
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();openCart()}
-function renderCart(){let host=document.getElementById("cartItems");if(!cart.length){host.innerHTML='<div class="empty"><b>Your cart is empty</b>Add the items you love to your cart.</div>';document.getElementById("cartTotal").textContent=money(0);return}let total=0;host.innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);if(!p)return "";total+=p.price*x.qty;return `<div class="cart-item"><img src="${p.image||"assets/tracksuit-showcase.png"}"><div><b>${p.name}</b><div class="hint">${p.code||""} • ${money(p.price)}</div><div class="qty"><button data-minus="${p.id}">−</button><span>${x.qty}</span><button data-plus="${p.id}">+</button></div></div><b>${money(p.price*x.qty)}</b></div>`}).join("");document.getElementById("cartTotal").textContent=money(total);document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1))}
-function changeQty(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.id!==id)}saveCart()}
-function openCart(){document.getElementById("overlay").classList.add("open");renderCart()}function closeCart(){document.getElementById("overlay").classList.remove("open")}
-document.getElementById("cartOpen").onclick=openCart;document.getElementById("cartClose").onclick=closeCart;document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeCart()});
-document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("sort").addEventListener("change",renderProducts);
-document.getElementById("sendOrder").onclick=()=>{if(!cart.length){alert("Your cart is empty. Please add a product first.");return}let name=document.getElementById("buyerName").value.trim(),phone=document.getElementById("buyerPhone").value.trim(),address=document.getElementById("buyerAddress").value.trim(),note=document.getElementById("buyerNote").value.trim();if(!name||!phone||!address){alert("Please enter your name, phone number, and address.");return}let lines=["New Order from Felo Store Website","",`Name: ${name}`,`Phone: ${phone}`,`Address: ${address}`,"","Items:"];let total=0;cart.forEach(x=>{let p=products.find(p=>p.id===x.id);if(p){lines.push(`- ${p.name} (${p.code||"No code"}) × ${x.qty} = ${money(p.price*x.qty)}`);total+=p.price*x.qty}});lines.push("",`Subtotal: ${money(total)}`,"Shipping: To be confirmed");if(note)lines.push(`Notes: ${note}`);window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank")};
-function parseCSV(text){const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=""}else if((c==="\\n"||c==="\\r")&&!quoted){if(c==="\\r"&&n==="\\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=""}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);if(!rows.length)return [];const keys=rows.shift().map(x=>x.trim());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,(r[i]||"").trim()]))).map(p=>({...p,id:p.id||p.code,price:Number(p.price||0)}))}
-async function loadProducts(){try{let res=await fetch("products.csv",{cache:"no-store"});if(res.ok)products=parseCSV(await res.text())}catch(e){console.log("products.csv not connected yet")}renderCategories();renderProducts();saveCart()}
-loadProducts();
-</script></body></html>
+let products=[],cart=[];
+let activeCategory="all";
+const money=n=>"EGP "+Number(n||0).toLocaleString("en-EG");
+function makeCategories(){
+document.getElementById("categoryGrid").innerHTML=categories.map(c=>
+`<button class="cat ${activeCategory===c[0]?"active":""}" onclick="chooseCategory('${c[0]}')"><span class="emoji">${c[2]}</span><strong>${c[1]}</strong><small>Explore Collection →</small></button>`).join("");
+}
+function chooseCategory(cat){
+activeCategory=cat;
+document.getElementById("productHeading").textContent=categories.find(c=>c[0]===cat)?.[1]||"All Products";
+makeCategories();renderProducts();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+async function loadProducts(){
+try{
+const response=await fetch("products.csv?v="+Date.now());
+if(!response.ok)throw new Error("CSV unavailable");
+const csv=await response.text();
+const rows=parseCSV(csv);
+const headers=rows.shift().map(x=>x.trim().toLowerCase());
+products=rows.filter(r=>r.some(Boolean)).map(r=>{
+const p={};headers.forEach((h,i)=>p[h]=(r[i]||"").trim());return p;
+}).filter(p=>p.name&&p.status.toLowerCase()!=="hidden"&&p.status.toLowerCase()!=="inactive");
+renderProducts();
+}catch(e){
+document.getElementById("productGrid").innerHTML='<div class="empty">Our collection is being updated. Please check back soon.</div>';
+}
+}
+function parseCSV(str){
+const rows=[];let row=[],cell="",quoted=false;
+for(let i=0;i<str.length;i++){
+const c=str[i],n=str[i+1];
+if(c==='"'&&quoted&&n==='"'){cell+='"';i++}
+else if(c==='"')quoted=!quoted;
+else if(c===","&&!quoted){row.push(cell);cell=""}
+else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&n==="\n")i++;row.push(cell);rows.push(row);row=[];cell=""}
+else cell+=c;
+}
+if(cell.length||row.length){row.push(cell);rows.push(row)}
+return rows;
+}
+function renderProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(activeCategory==="all"||p.category===activeCategory)&&
+(`${p.name} ${p.code} ${p.description}`.toLowerCase().includes(q)));
+const sort=document.getElementById("sort").value;
+if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
+if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
+document.getElementById("productGrid").innerHTML=list.length?list.map((p,i)=>{
+const image=p.image||"assets/brand-portrait.png";
+return `<article class="product">
+<img src="${safe(image)}" alt="${safe(p.name)}" loading="lazy" onerror="this.src='assets/brand-portrait.png'">
+<div class="product-body"><div class="product-code">${safe(p.code||"FELO COLLECTION")}</div>
+<h3>${safe(p.name)}</h3><div class="description">${safe(p.description||"Made to match your style.")}</div>
+<div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${products.indexOf(p)})">ADD +</button></div></div></article>`;
+}).join(""):'<div class="empty"><strong>No products found</strong><br>New styles are coming soon. Stay tuned!</div>';
+}
+function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addToCart(i){
+const p=products[i],found=cart.find(x=>x.code===p.code&&x.name===p.name);
+if(found)found.qty++;else cart.push({...p,qty:1});
+updateCart();openCart();
+}
+function updateCart(){
+document.getElementById("cartCount").textContent=cart.reduce((s,p)=>s+p.qty,0);
+document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>
+`<div class="cart-item"><img src="${safe(p.image||"assets/brand-portrait.png")}" onerror="this.src='assets/brand-portrait.png'">
+<div><h4>${safe(p.name)}</h4><small>${safe(p.code)} • ${money(p.price)}</small>
+<div class="qty"><button onclick="changeQty(${i},-1)">−</button>${p.qty}<button onclick="changeQty(${i},1)">+</button></div></div>
+<button class="close" onclick="removeItem(${i})">✕</button></div>`).join(""):'<div class="empty">Your shopping bag is empty.</div>';
+document.getElementById("cartTotal").textContent=money(cart.reduce((s,p)=>s+Number(p.price)*p.qty,0));
+}
+function changeQty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("show")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function sendOrder(){
+if(!cart.length){alert("Your shopping bag is empty.");return}
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const notes=document.getElementById("customerNotes").value.trim();
+if(!name||!phone||!address){alert("Please complete your name, phone number, and address.");return}
+const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0);
+let msg=`*NEW FELO STORE ORDER*\n\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}\n\n*ORDER DETAILS*\n`;
+cart.forEach((p,i)=>msg+=`\n${i+1}. ${p.name}\nCode: ${p.code||"-"}\nQuantity: ${p.qty}\nPrice: ${money(p.price)} each\n`);
+msg+=`\n*Subtotal: ${money(total)}*\nShipping: To be confirmed\n`;
+if(notes)msg+=`\n*Notes:* ${notes}`;
+window.open("https://wa.me/201020590879?text="+encodeURIComponent(msg),"_blank");
+}
+makeCategories();loadProducts();updateCart();
+</script>
+</body>
+</html>
